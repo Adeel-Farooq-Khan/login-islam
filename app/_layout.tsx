@@ -1,24 +1,32 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Ionicons } from "@expo/vector-icons";
+import { Stack, useRouter } from "expo-router";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const router = useRouter();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        title: "Tasbeeh",
+        headerStyle: {
+          backgroundColor: "#FFBF00F2",
+          
+        },
+        headerTintColor: "#000",
+        headerTitleStyle: {
+          fontWeight: "600",
+          fontSize: 16,
+        },
+
+        headerLeft: () => (
+          <Ionicons
+            name="arrow-back"
+            size={22}
+            color="black"
+            onPress={() => router.back()}
+          />
+        ),
+      }}
+    />
   );
 }
