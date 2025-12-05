@@ -222,7 +222,6 @@ function TasbihList({ type }: TasbihListProps) {
     const updated = [newItem, ...items];
     await saveStoredTasbih(updated);
 
-    // navigate to tasbih page with count if provided
     router.push({
       pathname: "/tasbih",
       params: {
@@ -256,15 +255,6 @@ function TasbihList({ type }: TasbihListProps) {
           <Text style={styles.emptySubtitle}>
             Create a new one to get started.
           </Text>
-
-          <View style={styles.emptyActions}>
-            <TouchableOpacity
-              style={styles.createButton}
-              onPress={openCreateModal}
-            >
-              <Text style={styles.createButtonText}>Create New Tasbih</Text>
-            </TouchableOpacity>
-          </View>
         </View>
       ) : (
         <FlatList
@@ -339,7 +329,7 @@ function TasbihList({ type }: TasbihListProps) {
                     setSelectedItem(null);
                   }}
                 >
-                  <Ionicons name="trash-outline" size={26} color="red" />
+                  <Ionicons name="trash-outline" size={23} color="red" />
                 </TouchableOpacity>
               )}
 
@@ -483,13 +473,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFC20D",
     paddingVertical: 10,
   },
-
-  // tabButton: {
-  //   paddingVertical: 4,
-  //   paddingHorizontal: 20,
-  //   alignItems: "center",
-  // },
-
   tabText: {
     fontSize: 20,
     fontWeight: "700",
@@ -497,7 +480,7 @@ const styles = StyleSheet.create({
   },
 
   activeTabText: {
-    color: "#fff",
+    color: "#332600",
   },
 
   tabButton: {
@@ -517,8 +500,6 @@ const styles = StyleSheet.create({
   },
 
   tabContent: { padding: 15, flex: 1 },
-
-  /* Empty state */
   emptyContainer: {
     flex: 1,
     alignItems: "center",
@@ -530,16 +511,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#666",
     marginBottom: 18,
+    
     textAlign: "center",
+    alignContent:"center",
+    alignItems:"center"
   },
-  emptyActions: { flexDirection: "row" },
-  createButton: {
-    backgroundColor: "#FFC20D",
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-  },
-  createButtonText: { fontWeight: "700", color: "#000" },
   cardWrap: {
     flexDirection: "row",
     justifyContent: "flex-end",
@@ -599,16 +575,16 @@ const styles = StyleSheet.create({
   },
   cardTopShapes: {
     position: "absolute",
-    top: 2,
-    left: 190,
+    top: 5,
+    left: 187,
     width: "100%",
     height: 55,
   },
 
   cardBottomShapes: {
     position: "absolute",
-    bottom: 0,
-    right: 190,
+    bottom: 2,
+    right: 185,
     width: "100%",
     height: 55,
   },

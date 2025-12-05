@@ -40,13 +40,11 @@ export default function Index() {
   const urdu = params.urdu ? String(params.urdu) : "";
   const translation = params.translation ? String(params.translation) : "";
   const isCustom = params.isCustom === "true";
-
   const [fontsLoaded, setFontsLoaded] = useState(false);
   const [count, setCount] = useState(0);
   const [isSoundOn, setIsSoundOn] = useState(true);
   const [showCompletionModal, setShowCompletionModal] = useState(false);
   const [newMaxCount, setNewMaxCount] = useState("");
-
   const BEAD = require("../assets/vectors/beads.png");
   const COUNTER_ICON = require("../assets/vectors/Ellipse 17.png");
   const animationRefs = useRef<Animated.CompositeAnimation[]>([]);
@@ -77,13 +75,10 @@ export default function Index() {
       console.log("Error playing sound:", error);
     }
   };
-
   const animateBeadsFlow = () => {
     animationRefs.current.forEach((anim) => anim.stop());
     animationRefs.current = [];
-
     beadOffsetsRef.current = beadOffsetsRef.current.map((value) => value + 1);
-
     const animations = beadPositions.map((animatedValue, index) => {
       const anim = Animated.timing(animatedValue, {
         toValue: beadOffsetsRef.current[index],
@@ -110,8 +105,6 @@ export default function Index() {
     setCount(newCount);
     playTickSound();
     animateBeadsFlow();
-
-    // Check if reached max count
     if (maxCount > 0 && newCount >= maxCount) {
       setShowCompletionModal(true);
     }
@@ -137,19 +130,15 @@ export default function Index() {
       ]
     );
   };
-
   const toggleSound = () => {
     setIsSoundOn(!isSoundOn);
   };
-
   const handleCompletionYes = () => {
     const newMax = newMaxCount?.trim();
     if (!newMax || isNaN(Number(newMax)) || Number(newMax) <= 0) {
       Alert.alert("Invalid count", "Please enter a valid numeric count.");
       return;
     }
-
-    // Update max count and continue
     router.setParams({ count: newMax });
     setShowCompletionModal(false);
     setNewMaxCount("");
@@ -342,21 +331,16 @@ export default function Index() {
       </View>
 
       {/* Counter & action buttons in one row */}
-      <View style={styles.controlsRow}>
-        <TouchableOpacity
-          style={styles.iconButton}
-          onPress={handleReset}
-          activeOpacity={0.7}
-        >
-          <Ionicons
-            name="reload"
-            size={32}
-            color="#332600"
-            style={styles.resetIconImage}
-          />
-        </TouchableOpacity>
+      <View style={styles.controlsWrapper}>
+        <View style={styles.controlsRow}>
+          <TouchableOpacity
+            style={styles.sideIconButton}
+            onPress={handleReset}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="reload" size={32} color="#332600" />
+          </TouchableOpacity>
 
-        <View style={styles.counterWrapper}>
           <TouchableOpacity
             style={styles.counterButton}
             onPress={handleIncrement}
@@ -365,24 +349,25 @@ export default function Index() {
             <Image source={COUNTER_ICON} style={styles.counterImage} />
             <Text style={styles.counterText}>{count}</Text>
           </TouchableOpacity>
-          <View style={styles.countInfoContainer}>
-            <Text style={styles.countInfoText}>
-              {maxCount > 0 ? `${count} / ${maxCount}` : `Count: ${count}`}
-            </Text>
-          </View>
+
+          <TouchableOpacity
+            style={styles.sideIconButton}
+            onPress={toggleSound}
+            activeOpacity={0.7}
+          >
+            {isSoundOn ? (
+              <FontAwesome name="volume-up" size={36} color="#332600" />
+            ) : (
+              <Ionicons name="volume-mute" size={36} color="#332600" />
+            )}
+          </TouchableOpacity>
         </View>
 
-        <TouchableOpacity
-          style={styles.iconButton}
-          onPress={toggleSound}
-          activeOpacity={0.7}
-        >
-          {isSoundOn ? (
-            <FontAwesome name="volume-up" size={36} color="#332600" />
-          ) : (
-            <Ionicons name="volume-mute" size={36} color="#332600" />
-          )}
-        </TouchableOpacity>
+        <View style={styles.countInfoContainer}>
+          <Text style={styles.countInfoText}>
+            {maxCount > 0 ? `${count} / ${maxCount}` : `Count: ${count}`}
+          </Text>
+        </View>
       </View>
 
       <Image
@@ -511,8 +496,24 @@ const styles = StyleSheet.create({
     zIndex: -1,
   },
 
-  counterWrapper: {
+  controlsWrapper: {
+    position: "absolute",
+    bottom: 150,
+    width: "100%",
     alignItems: "center",
+    zIndex: 10,
+  },
+  controlsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  sideIconButton: {
+    width: 60,
+    height: 60,
+    justifyContent: "center",
+    alignItems: "center",
+    marginHorizontal: 40,
   },
   counterButton: {
     width: 130,
@@ -532,12 +533,11 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#FFF",
     zIndex: 10,
-    // lineHeight: 90
   },
   countInfoContainer: {
-    marginTop: 4,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    marginTop: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
     backgroundColor: "rgba(255, 255, 255, 0.9)",
     borderRadius: 20,
     borderWidth: 2,
@@ -548,33 +548,13 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#332600",
   },
-  controlsRow: {
-    position: "absolute",
-    bottom: 150,
-    width: width,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 60,
-    zIndex: 10,
-  },
-  iconButton: {
-    width: 60,
-    height: 60,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  resetIconImage: {
-    width: 30,
-    height: 30,
-  },
+
   footer: {
     width: width,
     height: 120,
     position: "absolute",
     bottom: 0,
   },
-  /* MODAL */
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
